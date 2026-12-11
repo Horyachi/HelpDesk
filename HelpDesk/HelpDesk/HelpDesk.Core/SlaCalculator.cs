@@ -20,7 +20,7 @@ namespace HelpDesk.Core
                     "Неизвестный приоритет заявки.")
             };
 
-            return createdAt.AddDays(hours);
+            return createdAt.AddHours(hours);
         }
     }
 }

@@ -95,10 +95,17 @@ namespace HelpDesk
 
                 var employees = await _employeeRepository.GetActiveAsync();
 
-                List<Employee>? assigneeList = null;
-                assigneeList!.AddRange(employees);
 
-                AssigneeFilterComboBox.ItemsSource = assigneeList!;
+                // отрицательный и нулевой id используем как служебные пункты фильтра
+                var assigneeList = new List<Employee>
+                {
+                    new Employee { Id = -1, Surname = "Все", Name = "исполнители" },
+                    new Employee { Id = 0, Surname = "Не", Name = "назначен" }
+                };
+
+                assigneeList.AddRange(employees);
+
+                AssigneeFilterComboBox.ItemsSource = assigneeList;
                 AssigneeFilterComboBox.SelectedIndex = 0;
             }
             catch (Exception ex)
