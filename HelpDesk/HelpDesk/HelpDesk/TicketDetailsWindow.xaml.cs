@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media;
 using HelpDesk.Core;
 
 namespace HelpDesk
@@ -104,17 +105,23 @@ namespace HelpDesk
                     ticket.CreatedAt,
                     ticket.Priority);
 
-                HeaderTextBlock.Text =
-                    $"Заявка №{ticket.Id}: {ticket.Title} [{ticket.Status}]";
+                TicketNumberTextBlock.Text = $"Заявка №{ticket.Id}";
+                HeaderTextBlock.Text = ticket.Title;
+
+                StatusBadgeTextBlock.Text = ticket.Status.ToString();
+                StatusBadgeBorder.Background = GetStatusBrush(ticket.Status);
+
+                PriorityBadgeTextBlock.Text = ticket.Priority.ToString();
+                PriorityBadgeBorder.Background = GetPriorityBrush(ticket.Priority);
 
                 MetaInfoTextBlock.Text =
-                    $"Приоритет: {ticket.Priority} | Оборудование: {ticket.EquipmentName} | " +
-                    $"Автор: {ticket.AuthorName} | Создана: {ticket.CreatedAt.LocalDateTime:dd.MM.yyyy HH:mm} | " +
+                    $"Оборудование: {ticket.EquipmentName}   •   Автор: {ticket.AuthorName}   •   " +
+                    $"Создана: {ticket.CreatedAt.LocalDateTime:dd.MM.yyyy HH:mm}   •   " +
                     $"Срок SLA: {deadline.LocalDateTime:dd.MM.yyyy HH:mm}";
 
                 DescriptionTextBlock.Text = string.IsNullOrWhiteSpace(ticket.Description)
-                    ? "Описание: не указано"
-                    : $"Описание: {ticket.Description}";
+                    ? "Описание не указано"
+                    : ticket.Description;
 
                 if (ticket.AssigneeId.HasValue)
                 {
@@ -324,5 +331,27 @@ namespace HelpDesk
         {
             Close();
         }
+
+        // Цвета бейджей в шапке карточки.
+        private static SolidColorBrush GetStatusBrush(Status status) =>
+            status switch
+            {
+                Status.New => new SolidColorBrush(Color.FromRgb(0x1D, 0x4E, 0xD8)),
+                Status.InProgress => new SolidColorBrush(Color.FromRgb(0xB4, 0x53, 0x09)),
+                Status.Resolved => new SolidColorBrush(Color.FromRgb(0x15, 0x80, 0x3D)),
+                Status.Closed => new SolidColorBrush(Color.FromRgb(0x47, 0x55, 0x69)),
+                Status.Cancelled => new SolidColorBrush(Color.FromRgb(0xB9, 0x1C, 0x1C)),
+                _ => new SolidColorBrush(Color.FromRgb(0x47, 0x55, 0x69))
+            };
+
+        private static SolidColorBrush GetPriorityBrush(Priority priority) =>
+            priority switch
+            {
+                Priority.Critical => new SolidColorBrush(Color.FromRgb(0xB9, 0x1C, 0x1C)),
+                Priority.High => new SolidColorBrush(Color.FromRgb(0xC2, 0x41, 0x0C)),
+                Priority.Normal => new SolidColorBrush(Color.FromRgb(0x1D, 0x4E, 0xD8)),
+                Priority.Low => new SolidColorBrush(Color.FromRgb(0x47, 0x55, 0x69)),
+                _ => new SolidColorBrush(Color.FromRgb(0x47, 0x55, 0x69))
+            };
     }
 }

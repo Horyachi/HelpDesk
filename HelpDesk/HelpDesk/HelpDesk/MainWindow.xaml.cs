@@ -214,6 +214,7 @@ namespace HelpDesk
                 }).ToList();
 
                 TicketsDataGrid.ItemsSource = rows;
+                TicketsSummaryTextBlock.Text = $"Показано {rows.Count} из {_allTickets.Count}";
             }
             catch (Exception ex)
             {

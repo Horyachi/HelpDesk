@@ -1,127 +1,118 @@
 ﻿<Window x:Class="HelpDesk.CreateTicketWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="HelpDesk — Создание новой заявки"
-        Height="560"
-        Width="620"
-        MinHeight="480"
-        MinWidth="520"
+        Title="HelpDesk — Новая заявка"
+        Height="660"
+        Width="760"
+        MinHeight="560"
+        MinWidth="620"
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource BackgroundBrush}">
 
-    <Grid Margin="20">
-
+    <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        
-        <TextBlock Grid.Row="0"
-                   Text="Новая заявка на ремонт оборудования"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Margin="0,0,0,15"/>
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Новая заявка" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Опишите неисправность и выберите ответственного исполнителя"
+                       Style="{StaticResource HintText}"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
 
-        <!-- основная область с полями -->
-        <ScrollViewer Grid.Row="1"
-                      VerticalScrollBarVisibility="Auto">
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-            <StackPanel>
+                    <!-- Автор и оборудование -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
 
-                
-                <TextBlock Text="Автор заявки *"
-                           Margin="0,0,0,4"/>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Автор заявки *" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="AuthorComboBox"
+                                      DisplayMemberPath="FullName"
+                                      SelectedValuePath="Id"/>
+                        </StackPanel>
 
-                <ComboBox x:Name="AuthorComboBox"
-                          DisplayMemberPath="FullName"
-                          SelectedValuePath="Id"
-                          Margin="0,0,0,12"/>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Оборудование *" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="EquipmentComboBox"
+                                      DisplayMemberPath="DisplayName"
+                                      SelectedValuePath="Id"/>
+                        </StackPanel>
+                    </Grid>
 
-                
-                <TextBlock Text="Оборудование *"
-                           Margin="0,0,0,4"/>
+                    <!-- Приоритет и исполнитель -->
+                    <Grid Grid.Row="1" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="1.4*"/>
+                        </Grid.ColumnDefinitions>
 
-                <ComboBox x:Name="EquipmentComboBox"
-                          DisplayMemberPath="DisplayName"
-                          SelectedValuePath="Id"
-                          Margin="0,0,0,12"/>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Приоритет *" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="PriorityComboBox"/>
+                        </StackPanel>
 
-                
-                <Grid Margin="0,0,0,12">
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Исполнитель (необязательно)"
+                                       Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="AssigneeComboBox"
+                                      DisplayMemberPath="FullName"
+                                      SelectedValuePath="Id"/>
+                        </StackPanel>
+                    </Grid>
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1*"/>
-                        <ColumnDefinition Width="12"/>
-                        <ColumnDefinition Width="1.4*"/>
-                    </Grid.ColumnDefinitions>
-
-                    
-                    <StackPanel Grid.Column="0">
-
-                        <TextBlock Text="Приоритет *"
-                                   Margin="0,0,0,4"/>
-
-                        <ComboBox x:Name="PriorityComboBox"/>
-
+                    <!-- Заголовок -->
+                    <StackPanel Grid.Row="2" Margin="0,0,0,16">
+                        <TextBlock Text="Заголовок заявки (до 200 символов) *"
+                                   Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TitleTextBox"
+                                 Height="38"
+                                 MaxLength="200"/>
                     </StackPanel>
 
-                    
-                    <StackPanel Grid.Column="2">
-
-                        <TextBlock Text="Исполнитель (необязательно)"
-                                   Margin="0,0,0,4"/>
-
-                        <ComboBox x:Name="AssigneeComboBox"
-                                  DisplayMemberPath="FullName"
-                                  SelectedValuePath="Id"/>
-
+                    <!-- Описание -->
+                    <StackPanel Grid.Row="3">
+                        <TextBlock Text="Описание неисправности (до 2000 символов)"
+                                   Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="DescriptionTextBox"
+                                 Height="150"
+                                 MaxLength="2000"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto"/>
                     </StackPanel>
-
                 </Grid>
+            </ScrollViewer>
+        </Border>
 
-               
-                <TextBlock Text="Заголовок заявки (до 200 символов) *"
-                           Margin="0,0,0,4"/>
-
-                <TextBox x:Name="TitleTextBox"
-                         Height="34"
-                         MaxLength="200"
-                         Margin="0,0,0,12"/>
-
-               
-                <TextBlock Text="Описание неисправности (до 2000 символов)"
-                           Margin="0,0,0,4"/>
-                
-                <!-- перенос строк и выравнивание по верху для многострочного ввода -->
-                <TextBox x:Name="DescriptionTextBox"
-                         Height="110"
-                         MaxLength="2000"
-                         TextWrapping="Wrap"
-                         AcceptsReturn="True"
-                         VerticalContentAlignment="Top"
-                         VerticalScrollBarVisibility="Auto"/>
-
-            </StackPanel>
-
-        </ScrollViewer>
-
-        
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
-                    Margin="0,15,0,0">
-
+                    Margin="0,18,0,0">
             <Button Content="Создать заявку"
                     Margin="0,0,10,0"
                     Click="SaveButton_Click"/>
-
             <Button Content="Отмена"
-                    Background="#718096"
+                    Style="{StaticResource SecondaryButton}"
                     Click="CancelButton_Click"/>
-
         </StackPanel>
-
     </Grid>
 </Window>

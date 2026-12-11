@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="HelpDesk.Core/HelpDesk.Core.csproj" Id="9506cc5d-9e7e-4388-86bc-ef3b540187b6" />
   <Project Path="HelpDesk.Data/HelpDesk.Data.csproj" Id="16bcb4f0-0b7f-46c7-8f91-746847102cc6" />
+  <Project Path="HelpDesk.Tests.Unit/HelpDesk.Tests.Unit.csproj" Id="26fb06b5-a4f4-46ef-b1ae-5e548856b2e4" />
   <Project Path="HelpDesk/HelpDesk.csproj" />
 </Solution>
